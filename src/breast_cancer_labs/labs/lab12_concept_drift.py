@@ -21,8 +21,8 @@ WARMUP = 60
 CHANGE = 200
 HORIZON = 100
 CONFIGS = {
-    "sensitive": {"adwin_delta": .01, "ph_threshold": 5.0},
-    "conservative": {"adwin_delta": .002, "ph_threshold": 10.0},
+    "sensitive": {"adwin_delta": .01, "ph_threshold": 1},
+    "conservative": {"adwin_delta": .002, "ph_threshold": 15.0},
 }
 
 
@@ -139,13 +139,32 @@ def main() -> None:
     axes[1].set(xlabel="Day index (0-based)", ylabel="Rolling MAE, last 40 days")
     axes[1].legend()
     save_figure(fig, output / "drift_timeline.png")
-    fig, axes = plt.subplots(1, 2, figsize=(12, 4))
+    fig, axes = plt.subplots(1, 2, figsize=(14, 5))
     periods.pivot(index="strategy", columns="period", values="mae").plot.bar(ax=axes[0], rot=0)
     axes[0].set(ylabel="MAE", title="Adaptation strategies")
-    frozen = summaries[summaries.strategy == "frozen"].copy()
-    labels = frozen.config + " / " + frozen.detector
-    axes[1].barh(labels, frozen.delay.fillna(HORIZON + 1))
-    axes[1].set(xlabel="Detection delay (101 = no timely detection)", title="Parameter sensitivity, frozen model")
+    detector_settings = [(config, detector) for config in CONFIGS for detector in ("ADWIN", "Page-Hinkley")]
+    strategies = ["frozen", "online", "reset_adwin"]
+    y = np.arange(len(detector_settings))
+    bar_height = .23
+    for index, strategy in enumerate(strategies):
+        strategy_summary = summaries[summaries.strategy == strategy].set_index(["config", "detector"])
+        delays = [strategy_summary.loc[setting, "delay"] for setting in detector_settings]
+        delays = np.nan_to_num(np.asarray(delays, dtype=float), nan=HORIZON + 1)
+        offset = (index - (len(strategies) - 1) / 2) * bar_height
+        positions = y + offset
+        bars = axes[1].barh(positions, delays, height=bar_height, label=strategy)
+        zero_delays = delays == 0
+        if zero_delays.any():
+            axes[1].scatter(np.zeros(zero_delays.sum()), positions[zero_delays], marker="|",
+                            s=160, linewidths=2, color=bars.patches[0].get_facecolor(), zorder=3)
+            for position in positions[zero_delays]:
+                axes[1].text(1.5, position, "0", va="center", fontsize="small",
+                             color=bars.patches[0].get_facecolor())
+    axes[1].set_yticks(y, [f"{config} / {detector}" for config, detector in detector_settings])
+    axes[1].invert_yaxis()
+    axes[1].set(xlabel="Detection delay (101 = no timely detection)",
+                title="Detection delay by strategy and detector settings", xlim=(0, HORIZON + 6))
+    axes[1].legend(title="Strategy", loc="lower center", bbox_to_anchor=(.5, -0.28), ncol=3)
     save_figure(fig, output / "strategy_comparison.png")
     window_text = markdown_table(windows) if len(windows) else "Дабылы не зарегистрированы; сравнение окон вокруг дабыла недоступно."
     online_periods = periods[periods.strategy == "online"].set_index("period")

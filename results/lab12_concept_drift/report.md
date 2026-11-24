@@ -38,18 +38,18 @@ shuffle=False, random_state=42. Каждый из последующих 305 д�
 
 | strategy | config | detector | adwin_delta | ph_threshold | alarms | false_before_change | first_timely_alarm | delay | late_alarms | timely_detected |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| frozen | sensitive | ADWIN | 0.0100 | 5.0000 | 1 | 0 | nan | nan | 1 | False |
-| frozen | sensitive | Page-Hinkley | 0.0100 | 5.0000 | 3 | 2 | nan | nan | 1 | False |
-| frozen | conservative | ADWIN | 0.0020 | 10.0000 | 0 | 0 | nan | nan | 0 | False |
-| frozen | conservative | Page-Hinkley | 0.0020 | 10.0000 | 2 | 1 | nan | nan | 1 | False |
-| online | sensitive | ADWIN | 0.0100 | 5.0000 | 1 | 0 | 251.0000 | 51.0000 | 0 | True |
-| online | sensitive | Page-Hinkley | 0.0100 | 5.0000 | 2 | 1 | nan | nan | 1 | False |
-| online | conservative | ADWIN | 0.0020 | 10.0000 | 1 | 0 | 283.0000 | 83.0000 | 0 | True |
-| online | conservative | Page-Hinkley | 0.0020 | 10.0000 | 1 | 0 | 200.0000 | 0.0000 | 0 | True |
-| reset_adwin | sensitive | ADWIN | 0.0100 | 5.0000 | 1 | 0 | nan | nan | 1 | False |
-| reset_adwin | sensitive | Page-Hinkley | 0.0100 | 5.0000 | 3 | 2 | nan | nan | 1 | False |
-| reset_adwin | conservative | ADWIN | 0.0020 | 10.0000 | 0 | 0 | nan | nan | 0 | False |
-| reset_adwin | conservative | Page-Hinkley | 0.0020 | 10.0000 | 1 | 1 | nan | nan | 0 | False |
+| frozen | sensitive | ADWIN | 0.0100 | 1.0000 | 1 | 0 | nan | nan | 1 | False |
+| frozen | sensitive | Page-Hinkley | 0.0100 | 1.0000 | 6 | 3 | 266.0000 | 66.0000 | 2 | True |
+| frozen | conservative | ADWIN | 0.0020 | 15.0000 | 0 | 0 | nan | nan | 0 | False |
+| frozen | conservative | Page-Hinkley | 0.0020 | 15.0000 | 1 | 1 | nan | nan | 0 | False |
+| online | sensitive | ADWIN | 0.0100 | 1.0000 | 1 | 0 | 251.0000 | 51.0000 | 0 | True |
+| online | sensitive | Page-Hinkley | 0.0100 | 1.0000 | 4 | 2 | 251.0000 | 51.0000 | 0 | True |
+| online | conservative | ADWIN | 0.0020 | 15.0000 | 1 | 0 | 283.0000 | 83.0000 | 0 | True |
+| online | conservative | Page-Hinkley | 0.0020 | 15.0000 | 1 | 0 | 243.0000 | 43.0000 | 0 | True |
+| reset_adwin | sensitive | ADWIN | 0.0100 | 1.0000 | 1 | 0 | nan | nan | 1 | False |
+| reset_adwin | sensitive | Page-Hinkley | 0.0100 | 1.0000 | 5 | 3 | 266.0000 | 66.0000 | 1 | True |
+| reset_adwin | conservative | ADWIN | 0.0020 | 15.0000 | 0 | 0 | nan | nan | 0 | False |
+| reset_adwin | conservative | Page-Hinkley | 0.0020 | 15.0000 | 1 | 1 | nan | nan | 0 | False |
 
 Для каждой стратегии сравниваются ADWIN delta=.01/.002 и Page–Hinkley threshold=5/10.
 Первый своевременный сигнал ищется в [200, 300], задержка — время минус 200.
@@ -78,21 +78,27 @@ shuffle=False, random_state=42. Каждый из последующих 305 д�
 
 | strategy | config | detector | alarm_time | before_n | after_n | mae_20_before | mae_20_after |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| frozen | sensitive | Page-Hinkley | 131 | 20 | 20 | 33.8810 | 20.6301 |
-| frozen | conservative | Page-Hinkley | 169 | 20 | 20 | 46.3399 | 64.8252 |
-| frozen | sensitive | Page-Hinkley | 174 | 20 | 20 | 50.7200 | 67.8437 |
-| frozen | sensitive | Page-Hinkley | 304 | 20 | 20 | 50.2212 | 55.6637 |
+| frozen | sensitive | Page-Hinkley | 111 | 20 | 20 | 12.1509 | 33.8448 |
+| frozen | sensitive | Page-Hinkley | 155 | 20 | 20 | 24.5801 | 54.3744 |
+| frozen | conservative | Page-Hinkley | 188 | 20 | 20 | 64.4337 | 47.5799 |
+| frozen | sensitive | Page-Hinkley | 190 | 20 | 20 | 64.8252 | 41.1281 |
+| frozen | sensitive | Page-Hinkley | 266 | 20 | 20 | 25.3864 | 44.4966 |
+| frozen | sensitive | Page-Hinkley | 311 | 20 | 20 | 57.3443 | 50.7200 |
 | frozen | sensitive | ADWIN | 347 | 20 | 17 | 49.2727 | 64.3621 |
-| frozen | conservative | Page-Hinkley | 355 | 20 | 9 | 53.0245 | 69.6110 |
+| frozen | sensitive | Page-Hinkley | 364 | 20 | 0 | 62.8253 | nan |
+| online | sensitive | Page-Hinkley | 113 | 20 | 20 | 11.9702 | 27.3985 |
 | online | sensitive | Page-Hinkley | 161 | 20 | 20 | 20.6438 | 32.4482 |
-| online | conservative | Page-Hinkley | 200 | 20 | 20 | 28.4022 | 33.8914 |
+| online | conservative | Page-Hinkley | 243 | 20 | 20 | 33.4756 | 32.2183 |
 | online | sensitive | ADWIN | 251 | 20 | 20 | 37.7227 | 40.1896 |
+| online | sensitive | Page-Hinkley | 251 | 20 | 20 | 37.7227 | 40.1896 |
+| online | sensitive | Page-Hinkley | 281 | 20 | 20 | 45.0004 | 44.8000 |
 | online | conservative | ADWIN | 283 | 20 | 20 | 48.6824 | 46.4155 |
-| online | sensitive | Page-Hinkley | 358 | 20 | 6 | 40.8348 | 57.3614 |
-| reset_adwin | sensitive | Page-Hinkley | 131 | 20 | 20 | 33.8810 | 20.6301 |
-| reset_adwin | conservative | Page-Hinkley | 169 | 20 | 20 | 46.3399 | 64.8252 |
-| reset_adwin | sensitive | Page-Hinkley | 174 | 20 | 20 | 50.7200 | 67.8437 |
-| reset_adwin | sensitive | Page-Hinkley | 304 | 20 | 20 | 50.2212 | 55.6637 |
+| reset_adwin | sensitive | Page-Hinkley | 111 | 20 | 20 | 12.1509 | 33.8448 |
+| reset_adwin | sensitive | Page-Hinkley | 155 | 20 | 20 | 24.5801 | 54.3744 |
+| reset_adwin | conservative | Page-Hinkley | 188 | 20 | 20 | 64.4337 | 47.5799 |
+| reset_adwin | sensitive | Page-Hinkley | 190 | 20 | 20 | 64.8252 | 41.1281 |
+| reset_adwin | sensitive | Page-Hinkley | 266 | 20 | 20 | 25.3864 | 44.4966 |
+| reset_adwin | sensitive | Page-Hinkley | 311 | 20 | 20 | 57.3443 | 50.7200 |
 | reset_adwin | sensitive | ADWIN | 347 | 20 | 17 | 49.2727 | 11.3529 |
 
 ![Сравнение стратегий и задержки](strategy_comparison.png)

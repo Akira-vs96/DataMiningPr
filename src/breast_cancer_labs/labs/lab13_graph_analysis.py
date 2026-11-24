@@ -42,12 +42,12 @@ def main() -> None:
     ranks.index = range(1, 6)
     ranks.rename_axis("rank").to_csv(output / "top5_rankings.csv")
     pos = nx.spring_layout(graph, seed=42, weight="weight")
-    fig, axes = plt.subplots(1, 2, figsize=(15, 7))
+    node_sizes = [100 + 1500 * centrality.loc[n, "pagerank"] for n in graph]
+    fig, axes = plt.subplots(1, 2, figsize=(18, 8))
     for ax, title, colors in [(axes[0], "Karate Club: node size = PageRank", "skyblue"),
-                              (axes[1], "Louvain communities", [groups[n] for n in graph])]:
+                              (axes[1], "Louvain communities: color; size = PageRank", [groups[n] for n in graph])]:
         nx.draw_networkx(graph, pos, ax=ax, node_color=colors, cmap=plt.cm.tab10 if isinstance(colors, list) else None,
-                         node_size=[250 + 6500 * centrality.loc[n, "pagerank"] for n in graph],
-                         edge_color="lightgray", font_size=9)
+                         node_size=node_sizes, edge_color="lightgray", font_size=9)
         ax.set_title(title)
         ax.axis("off")
     save_figure(fig, output / "network_communities.png")

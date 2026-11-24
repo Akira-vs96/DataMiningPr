@@ -24,11 +24,11 @@
   "detector_configs": {
     "sensitive": {
       "adwin_delta": 0.01,
-      "ph_threshold": 5.0
+      "ph_threshold": 1
     },
     "conservative": {
       "adwin_delta": 0.002,
-      "ph_threshold": 10.0
+      "ph_threshold": 15.0
     }
   },
   "prequential": true,
