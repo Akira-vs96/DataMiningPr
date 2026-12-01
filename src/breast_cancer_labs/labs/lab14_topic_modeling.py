@@ -10,7 +10,7 @@ import numpy as np
 import pandas as pd
 from scipy.optimize import linear_sum_assignment
 from sklearn.decomposition import LatentDirichletAllocation, NMF
-from sklearn.feature_extraction.text import CountVectorizer, ENGLISH_STOP_WORDS, TfidfTransformer
+from sklearn.feature_extraction.text import CountVectorizer, ENGLISH_STOP_WORDS, TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
 from breast_cancer_labs.config import prepare_output_dir
@@ -70,15 +70,25 @@ def main() -> None:
         raise ValueError("The assignment requires at least 40 nonempty unique abstracts")
     stopwords = sorted(set(ENGLISH_STOP_WORDS) | SCHOLARLY_STOPWORDS)
     vectorizer = CountVectorizer(stop_words=stopwords, min_df=2, max_df=.9)
+    tfidf_vectorizer = TfidfVectorizer(stop_words=stopwords, min_df=2, max_df=.9)
     counts = vectorizer.fit_transform(corpus.clean_text)
-    tfidf = TfidfTransformer().fit_transform(counts)
+    tfidf = tfidf_vectorizer.fit_transform(corpus.clean_text)
     words = vectorizer.get_feature_names_out()
+    tfidf_words = tfidf_vectorizer.get_feature_names_out()
+    if not np.array_equal(words, tfidf_words):
+        raise ValueError("CountVectorizer and TfidfVectorizer produced different vocabularies")
     if np.asarray(counts.sum(axis=1)).min() == 0:
         raise ValueError("A document has no retained terms")
     corpus.to_csv(output / "corpus.csv")
     cleaning.to_csv(output / "cleaning_summary.csv", index=False)
     pd.DataFrame(counts.toarray(), index=corpus.index, columns=words).to_csv(output / "bag_of_words.csv")
     pd.DataFrame(tfidf.toarray(), index=corpus.index, columns=words).to_csv(output / "tfidf.csv")
+    vocabulary = pd.DataFrame({
+        "term": words,
+        "document_frequency": np.asarray((counts > 0).sum(axis=0)).ravel(),
+        "corpus_frequency": np.asarray(counts.sum(axis=0)).ravel(),
+    }).sort_values("term")
+    vocabulary.to_csv(output / "vocabulary.csv", index=False)
     models, mixtures, topic_rows, comparison, examples = {}, {}, [], [], []
     for k in [3, 5]:
         for method, matrix, model in [
@@ -158,9 +168,12 @@ sample=60, seed=42, per-page=60. Ответ сохранён в [исходны�
 Метаданные языка OpenAlex дополнительно проверены по английским служебным словам
 и просмотром исключённых записей: две неанглийские аннотации исключены и сохранены отдельно.
 Текст нормализован, удалены английские и общенаучные стоп-слова; min_df=2, max_df=.9.
+Матрица частот построена через `CountVectorizer`, TF-IDF — через `TfidfVectorizer`;
+для обоих заданы одинаковые фильтры, и их словари проверяются на совпадение.
 Флексии не лемматизированы: формы слов могут остаться разными признаками — это ограничение.
 Словарь общий: Bag-of-Words и TF-IDF имеют размер **{counts.shape}**.
-Матрицы сохранены отдельно. Искусственные тексты и размножение документов не использовались.
+Матрицы сохранены отдельно; полный словарь с частотами записан в [vocabulary.csv](vocabulary.csv).
+Искусственные тексты и размножение документов не использовались.
 
 ## LDA и NMF: три и пять тем
 
