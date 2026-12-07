@@ -8,7 +8,6 @@
 | [electricity_monthly_eia.json](electricity_monthly_eia.json) | 10 | EIA Electricity Retail Sales, US / ALL, месячные продажи конечным потребителям, млн кВт·ч = GWh |
 | [elecdaily.csv](elecdaily.csv) | 12, 15 | fpp2 / AEMO / BOM: Victoria, Australia, 365 дней 2014 года; Demand — исходный дневной агрегат, Temperature — °C, WorkDay — 0/1 |
 | [scientific_abstracts_openalex.json](scientific_abstracts_openalex.json) | 14 | OpenAlex: 60 статей 2024 года с аннотациями; фильтр English дополнительно проверяется при обработке |
-| [oj.csv](oj.csv) | 15b | Dominick's Finer Foods / `bayesm`: 28 947 недельных наблюдений по 83 магазинам и 3 брендам апельсинового сока; `units = round(exp(logmove)/64)`, `price` в USD, `feat` (0/1), `week` (40–160) |
 
 Загрузка: 2026-10-27. SHA-256 точных файлов и версии библиотек записываются
 в `environment.json` каждой работы.
