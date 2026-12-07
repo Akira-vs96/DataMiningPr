@@ -12,4 +12,5 @@ lab,name,status,duration_seconds
 12,Electricity: concept drift (variant 1),success,0.736
 13,Karate Club: graph analysis (variant 1),success,0.48
 14,Scientific abstracts: LDA and NMF (variant 1),success,2.103
-15,Electricity: conformal intervals (variant 1),success,0.655
+15,Electricity: conformal intervals (variant 1),success,0.733
+15b,Orange Juice demand: conformal intervals (variant 15),success,1.161

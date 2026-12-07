@@ -21,6 +21,7 @@
 - Лабораторная №13: [Karate Club: graph analysis (variant 1)](lab13_graph_analysis/report.md)
 - Лабораторная №14: [Scientific abstracts: LDA and NMF (variant 1)](lab14_topic_modeling/report.md)
 - Лабораторная №15: [Electricity: conformal intervals (variant 1)](lab15_prediction_intervals/report.md)
+- Лабораторная №15b: [Orange Juice demand: conformal intervals (variant 15)](lab15b_prediction_intervals/report.md)
 
 Машиночитаемый статус и время выполнения находятся в `run_summary.csv`.
 Каждый каталог содержит собственные таблицы CSV, графики PNG и краткий
