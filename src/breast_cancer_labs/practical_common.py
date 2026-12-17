@@ -69,3 +69,32 @@ def electricity_features(data: pd.DataFrame) -> pd.DataFrame:
         "weekly_sin": np.sin(2 * np.pi * data.index.dayofweek / 7),
         "weekly_cos": np.cos(2 * np.pi * data.index.dayofweek / 7),
     }, index=data.index)
+
+
+def load_vic_daily_electricity() -> pd.DataFrame:
+    """Load real 2010-2014 Victoria daily electricity demand and Melbourne weather."""
+    required = ["demand_gwh", "temp_mean", "temp_max", "temp_min", "holiday", "workday"]
+    data = pd.read_csv(RAW_DIR / "vic_electricity_daily_2010_2014.csv", parse_dates=["date"]).set_index("date")
+    if len(data) != 1826 or not data.index.is_monotonic_increasing or data[required].isna().any().any():
+        raise ValueError("Expected 1826 complete ordered daily Victoria electricity observations")
+    return data[required].copy()
+
+
+def vic_electricity_features(data: pd.DataFrame) -> pd.DataFrame:
+    """Weather and calendar features for multi-year daily electricity demand (no target leakage)."""
+    day = data.index.dayofyear.to_numpy()
+    return pd.DataFrame({
+        "temp_mean": data.temp_mean,
+        "temp_mean_squared": data.temp_mean ** 2,
+        "temp_max": data.temp_max,
+        "temp_max_squared": data.temp_max ** 2,
+        "heating_degree_days": np.maximum(0.0, 18.0 - data.temp_mean),
+        "cooling_degree_days": np.maximum(0.0, data.temp_max - 24.0),
+        "workday": data.workday,
+        "holiday": data.holiday,
+        "annual_sin": np.sin(2 * np.pi * day / 365.25),
+        "annual_cos": np.cos(2 * np.pi * day / 365.25),
+        "weekly_sin": np.sin(2 * np.pi * data.index.dayofweek / 7),
+        "weekly_cos": np.cos(2 * np.pi * data.index.dayofweek / 7),
+        "year_trend": (data.index - pd.Timestamp("2010-01-01")).days / 365.25,
+    }, index=data.index)

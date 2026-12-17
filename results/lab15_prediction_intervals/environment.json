@@ -14,11 +14,11 @@
   "variant": 1,
   "random_state": 42,
   "sources_sha256": {
-    "data/raw/elecdaily.csv": "55cdd6cf1debd5fa7ac08c6ccffedefc64c3a4da7b4a2bd8e3c98f1e166aecb9"
+    "data/raw/vic_electricity_daily_2010_2014.csv": "c4fa1764939c4f082862ca429cc353391f9e8fec20ab661d60d4838a50223d74"
   },
-  "train_n": 219,
-  "calibration_n": 73,
-  "test_n": 73,
+  "train_n": 1095,
+  "calibration_n": 365,
+  "test_n": 366,
   "ridge_alpha": 10,
   "interval_targets": [
     0.8,

@@ -6,7 +6,8 @@
 | Файл | Практики | Источник и единицы |
 | --- | --- | --- |
 | [electricity_monthly_eia.json](electricity_monthly_eia.json) | 10 | EIA Electricity Retail Sales, US / ALL, месячные продажи конечным потребителям, млн кВт·ч = GWh |
-| [elecdaily.csv](elecdaily.csv) | 12, 15 | fpp2 / AEMO / BOM: Victoria, Australia, 365 дней 2014 года; Demand — исходный дневной агрегат, Temperature — °C, WorkDay — 0/1 |
+| [elecdaily.csv](elecdaily.csv) | 12 | fpp2 / AEMO / BOM: Victoria, Australia, 365 дней 2014 года; Demand — исходный дневной агрегат, Temperature — °C, WorkDay — 0/1 |
+| [vic_electricity_daily_2010_2014.csv](vic_electricity_daily_2010_2014.csv) | 15 | tidyverts (`tsibbledata`) / AEMO / BOM: Victoria, Australia, 1826 дней за 2010–2014 годы (0 синтетических строк); `demand_gwh` — ГВт·ч (`Σ MW × 0.5 / 1000`), `temp_mean`/`temp_max`/`temp_min` — °C, `holiday` — 0/1, `workday` — 0/1 |
 | [scientific_abstracts_openalex.json](scientific_abstracts_openalex.json) | 14 | OpenAlex: 60 статей 2024 года с аннотациями; фильтр English дополнительно проверяется при обработке |
 
 Загрузка: 2026-10-27. SHA-256 точных файлов и версии библиотек записываются
@@ -34,7 +35,16 @@ CSV дневного ряда:
 В №12 после индекса 200 дневной Demand умножается на 0.75. Это **искусственный
 контролируемый сценарий**, а не найденный факт изменения тарифа в исходных данных.
 Исходные и изменённые значения сохраняются рядом для проверки.
-№15 использует исходные значения без этого вмешательства.
+
+Для №15 используется отдельный многолетний дневной ряд за 2010–2014 годы
+([vic_electricity_daily_2010_2014.csv](vic_electricity_daily_2010_2014.csv), 1826 дней,
+без синтетических данных), агрегированный из официальных получасовых данных AEMO и BOM
+(репозиторий `tidyverts/tsibbledata`, каталог `data-raw/vic_elec/VIC2015/`:
+`demand.csv`, `temperature.csv`, `holidays.txt`).
+Суточное потребление вычислено как сумма получасовой мощности
+`OperationalLessIndustrial` (МВт), умноженная на `0.5` ч и делённая на `1000` (ГВт·ч/сутки);
+для температуры рассчитаны `temp_mean`, `temp_max`, `temp_min` (°C),
+добавлены флаги государственных праздников (`holiday`) и рабочих дней (`workday`).
 
 ## Научные аннотации
 

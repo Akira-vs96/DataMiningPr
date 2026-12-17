@@ -11,7 +11,9 @@ from breast_cancer_labs.labs.lab10_time_series import seasonal_naive
 from breast_cancer_labs.labs.lab12_concept_drift import alarm_summary
 from breast_cancer_labs.labs.lab14_topic_modeling import restore_abstract
 from breast_cancer_labs.labs.lab15_prediction_intervals import conformal_quantile
-from breast_cancer_labs.practical_common import electricity_features, load_daily_electricity
+from breast_cancer_labs.practical_common import (
+    electricity_features, load_daily_electricity, load_vic_daily_electricity, vic_electricity_features,
+)
 
 
 class PracticalBoundaryTests(unittest.TestCase):
@@ -56,6 +58,17 @@ class PracticalBoundaryTests(unittest.TestCase):
         changed["Demand"] = -999
         pd.testing.assert_frame_equal(features, electricity_features(changed))
         pd.testing.assert_frame_equal(features.iloc[:60], electricity_features(data.iloc[:60]))
+
+    def test_vic_multiyear_features_do_not_use_target_or_future_rows(self):
+        data = load_vic_daily_electricity()
+        self.assertEqual(len(data), 1826)
+        self.assertTrue(data.index.is_monotonic_increasing)
+        self.assertFalse(data.isna().any().any())
+        features = vic_electricity_features(data)
+        changed = data.copy()
+        changed["demand_gwh"] = -999.0
+        pd.testing.assert_frame_equal(features, vic_electricity_features(changed))
+        pd.testing.assert_frame_equal(features.iloc[:200], vic_electricity_features(data.iloc[:200]))
 
 
 if __name__ == "__main__":
